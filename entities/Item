@@ -1,0 +1,67 @@
+{
+  "name": "Item",
+  "type": "object",
+  "properties": {
+    "tag": {
+      "type": "string",
+      "description": "Unique alphanumeric tag (e.g. B-00001 or BN-00001)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the book or bin"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "book",
+        "bin"
+      ],
+      "description": "Category of the item"
+    },
+    "author": {
+      "type": "string",
+      "description": "Author (for books)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description or notes about the item"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "borrowed"
+      ],
+      "default": "available",
+      "description": "Current availability status"
+    },
+    "publication_year": {
+      "type": "number",
+      "description": "Year of publication"
+    },
+    "cover_image_url": {
+      "type": "string",
+      "description": "URL of cover image"
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Soft delete flag"
+    },
+    "global_counter": {
+      "type": "number",
+      "description": "Global sequential counter for tag generation"
+    },
+    "bin_book_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of book item IDs stored inside this bin (only for bins)"
+    }
+  },
+  "required": [
+    "title",
+    "category"
+  ]
+}

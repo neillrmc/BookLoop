@@ -1,0 +1,62 @@
+{
+  "name": "SystemSettings",
+  "type": "object",
+  "properties": {
+    "loan_period_days": {
+      "type": "number",
+      "default": 14,
+      "description": "Default loan period in days"
+    },
+    "global_item_counter": {
+      "type": "number",
+      "default": 0,
+      "description": "Legacy global counter (kept for compatibility)"
+    },
+    "book_counter": {
+      "type": "number",
+      "default": 0,
+      "description": "Sequential counter for book tags (B-XXXXX)"
+    },
+    "bin_counter": {
+      "type": "number",
+      "default": 0,
+      "description": "Sequential counter for bin tags (BN-XXXXX)"
+    },
+    "fine_per_day": {
+      "type": "number",
+      "default": 0.5,
+      "description": "Fine amount per overdue day"
+    },
+    "admin_email": {
+      "type": "string",
+      "description": "Admin email for notifications"
+    },
+    "notify_on_borrow": {
+      "type": "boolean",
+      "default": true
+    },
+    "notify_on_return": {
+      "type": "boolean",
+      "default": true
+    },
+    "announcement": {
+      "type": "string",
+      "description": "Scrolling announcement text shown on the dashboard"
+    }
+  },
+  "required": [],
+  "rls": {
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

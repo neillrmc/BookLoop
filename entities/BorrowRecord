@@ -1,0 +1,85 @@
+{
+  "name": "BorrowRecord",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user who borrowed the item"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email of the borrower"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Full name of the borrower"
+    },
+    "item_id": {
+      "type": "string",
+      "description": "ID of the borrowed item"
+    },
+    "item_tag": {
+      "type": "string",
+      "description": "Tag of the borrowed item"
+    },
+    "item_title": {
+      "type": "string",
+      "description": "Title of the borrowed item"
+    },
+    "item_category": {
+      "type": "string",
+      "enum": [
+        "book",
+        "bin"
+      ]
+    },
+    "borrow_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the item was borrowed"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the item is due for return"
+    },
+    "return_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Actual return date (null if not returned)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "returned",
+        "overdue"
+      ],
+      "default": "active",
+      "description": "Current status of the borrow record"
+    }
+  },
+  "required": [
+    "user_id",
+    "item_id",
+    "borrow_date",
+    "due_date"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
